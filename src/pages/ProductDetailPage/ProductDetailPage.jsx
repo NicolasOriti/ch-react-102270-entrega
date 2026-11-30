@@ -2,7 +2,7 @@ import { useNavigate, useParams } from 'react-router';
 
 import ItemDetailContainer from '../../features/products/components/ItemDetailContainer/ItemDetailContainer';
 
-import './productDetailPage.css';
+import './ProductDetailPage.css';
 
 const ProductDetailPage = () => {
   const { itemId } = useParams();
