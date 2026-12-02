@@ -1,0 +1,36 @@
+.user-menu {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.user-menu-email {
+  max-width: 14rem;
+  overflow: hidden;
+  color: #2d3277;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu-logout,
+.user-menu-login {
+  flex-shrink: 0;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #2d3277;
+  border-radius: 6px;
+  background: none;
+  color: #2d3277;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.user-menu-logout:hover,
+.user-menu-login:hover {
+  background-color: #2d3277;
+  color: #ffffff;
+}
