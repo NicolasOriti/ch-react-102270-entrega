@@ -1,7 +1,7 @@
 {
   "name": "coderhouse-react-102270",
   "private": false,
-  "version": "1.15.1",
+  "version": "1.16.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

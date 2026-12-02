@@ -1,14 +1,12 @@
-import { useState } from 'react';
 import { useForm } from '../../../../shared/hooks/useForm';
-import { loginAdmin } from '../../services/authService';
 import Card from '../../../../shared/components/Card/Card';
 
-import './AdminLoginForm.css';
+import './AuthForm.css';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 6;
 
-const validateLogin = ({ email, password }) => {
+const validateCredentials = ({ email, password }) => {
   const errors = {};
 
   if (!email.trim()) errors.email = 'El email es obligatorio';
@@ -21,7 +19,7 @@ const validateLogin = ({ email, password }) => {
   return errors;
 };
 
-const AdminLoginForm = () => {
+const AuthForm = ({ title, submitLabel, submittingLabel, onSubmit, footer }) => {
   const {
     values,
     isSubmitting,
@@ -29,22 +27,15 @@ const AdminLoginForm = () => {
     handleOnChange,
     handleOnBlur,
     handleOnSubmit,
-    resetForm,
     getFieldError,
-  } = useForm({ email: '', password: '' }, validateLogin);
-
-  const login = async (credentials) => {
-    const user = await loginAdmin(credentials);
-    resetForm();
-    console.log('Usuario logueado correctamente');
-  };
+  } = useForm({ email: '', password: '' }, validateCredentials);
 
   return (
-    <Card className='admin-login'>
-      <form className='admin-login-form' onSubmit={handleOnSubmit(login)}>
-        <h1 className='admin-login-title'>Ingreso administrador</h1>
+    <Card className='auth-form'>
+      <form className='auth-form-form' onSubmit={handleOnSubmit(onSubmit)} noValidate>
+        <h1 className='auth-form-title'>{title}</h1>
 
-        <label className='admin-login-field'>
+        <label className='auth-form-field'>
           <span>Email</span>
           <input
             type='email'
@@ -54,10 +45,10 @@ const AdminLoginForm = () => {
             onBlur={handleOnBlur}
             aria-invalid={!!getFieldError('email')}
           />
-          {getFieldError('email') && <p className='admin-login-error'>{getFieldError('email')}</p>}
+          {getFieldError('email') && <p className='auth-form-error'>{getFieldError('email')}</p>}
         </label>
 
-        <label className='admin-login-field'>
+        <label className='auth-form-field'>
           <span>Contraseña</span>
           <input
             type='password'
@@ -67,19 +58,25 @@ const AdminLoginForm = () => {
             onBlur={handleOnBlur}
             aria-invalid={!!getFieldError('password')}
           />
-
-          <button type='submit' className='admin-login-button' disabled={isSubmitting}>
-            {isSubmitting ? 'Ingresando...' : 'Ingresar'}
-          </button>
           {getFieldError('password') && (
-            <p className='admin-login-error'>{getFieldError('password')}</p>
+            <p className='auth-form-error'>{getFieldError('password')}</p>
           )}
         </label>
 
-        {submitError && <p className='admin-login-error'>{submitError}</p>}
+        <button type='submit' className='auth-form-button' disabled={isSubmitting}>
+          {isSubmitting ? submittingLabel : submitLabel}
+        </button>
+
+        {submitError && (
+          <p className='auth-form-submit-error' role='alert'>
+            {submitError}
+          </p>
+        )}
+
+        {footer && <p className='auth-form-footer'>{footer}</p>}
       </form>
     </Card>
   );
 };
 
-export default AdminLoginForm;
+export default AuthForm;

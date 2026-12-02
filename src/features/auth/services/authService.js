@@ -16,12 +16,14 @@ const AUTH_ERROR_MESSAGES = {
   'auth/network-request-failed': 'Error de conexión. Revisá tu internet',
 };
 
-const toFriendlyError = (error) =>
-  new Error(AUTH_ERROR_MESSAGES[error.code] ?? 'Ocurrio un error. Intenta de nuevo');
+const toFriendlyError = (error) => {
+  console.error(error);
+  return new Error(AUTH_ERROR_MESSAGES[error.code] ?? 'Ocurrio un error. Intenta de nuevo');
+};
 
 const withFriendlyErrors =
   (fn) =>
-  async (...arg) => {
+  async (...args) => {
     try {
       return await fn(...args);
     } catch (error) {
