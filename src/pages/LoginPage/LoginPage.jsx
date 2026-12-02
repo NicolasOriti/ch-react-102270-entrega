@@ -1,6 +1,6 @@
 import { Link, Navigate, useLocation } from 'react-router';
 
-import { useAuth } from './../../features/auth/hook/useAuth';
+import { useAuth } from './../../features/auth/hooks/useAuth';
 import AuthForm from './../../features/auth/components/AuthForm/AuthForm';
 import Section from '../../shared/components/Section/Section';
 

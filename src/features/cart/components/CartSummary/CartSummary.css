@@ -34,6 +34,8 @@
   color: #ffffff;
   font-size: 1rem;
   font-weight: 600;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -41,12 +43,6 @@
   background-color: var(--color-blue-dark);
 }
 
-.cart-summary-notice {
-  margin: 0;
-  color: var(--color-text-soft);
-  font-size: 0.9rem;
-  text-align: center;
-}
 
 .cart-summary-clear {
   padding: 0;

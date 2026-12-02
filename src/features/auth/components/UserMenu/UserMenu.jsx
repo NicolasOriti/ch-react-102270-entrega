@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 
-import { useAuth } from './../../hook/useAuth';
+import { useAuth } from './../../hooks/useAuth';
 
 import './UserMenu.css';
 

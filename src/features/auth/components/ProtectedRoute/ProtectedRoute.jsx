@@ -1,10 +1,15 @@
-import { Navigate, Outlet } from 'react-router';
+import { Navigate, Outlet, useLocation } from 'react-router';
 
-import { getCurrentAdmin } from '../../services/authService';
+import { useAuth } from '../../hooks/useAuth';
 
 const ProtectedRoute = () => {
-  if (!getCurrentAdmin()) {
-    return <Navigate to='/login' replace />;
+  const { user, loading } = useAuth();
+  const location = useLocation();
+
+  if (loading) return <p className='async-status'>Verificando Sesion...</p>;
+
+  if (!user) {
+    return <Navigate to='/login' replace state={{ from: location }} />;
   }
 
   return <Outlet />;
