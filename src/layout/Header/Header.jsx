@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 
 import Navbar from '../Navbar/Navbar';
+import UserMenu from '../../features/auth/components/UserMenu/UserMenu';
 import CartWidget from '../../features/cart/components/CartWidget/CartWidget';
 
 import './Header.css';
@@ -14,6 +15,7 @@ const Header = () => {
         </Link>
 
         <input type='search' className='header-search' placeholder='Buscar...' />
+        <UserMenu />
         <CartWidget />
       </div>
 
