@@ -1,55 +1,55 @@
-.admin-login {
+.auth-form {
   max-width: 26rem;
   margin: 2rem auto;
 }
 
-.admin-login-form {
+.auth-form-form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   padding: 2rem;
 }
 
-.admin-login-title {
+.auth-form-title {
   margin: 0;
   font-size: 1.4rem;
   font-weight: 600;
 }
 
-.admin-login-field {
+.auth-form-field {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
   font-size: 0.9rem;
 }
 
-.admin-login-field input {
+.auth-form-field input {
   padding: 0.65rem 0.8rem;
   border: 1px solid #cccccc;
   border-radius: 6px;
   font-size: 1rem;
 }
 
-.admin-login-field input:focus {
+.auth-form-field input:focus {
   outline: 2px solid var(--color-blue);
   border-color: transparent;
 }
 
-.admin-login-field input[aria-invalid='true'] {
+.auth-form-field input[aria-invalid='true'] {
   border-color: #f23d4f;
 }
 
-.admin-login-error,
-.admin-login-submit-error {
+.auth-form-error,
+.auth-form-submit-error {
   color: #f23d4f;
 }
 
-.admin-login-submit-error {
+.auth-form-submit-error {
   margin: 0;
   font-weight: 600;
 }
 
-.admin-login-button {
+.auth-form-button {
   padding: 0.8rem;
   border: none;
   border-radius: 6px;
@@ -60,18 +60,24 @@
   cursor: pointer;
 }
 
-.admin-login-button:hover:not(:disabled) {
+.auth-form-button:hover:not(:disabled) {
   background-color: var(--color-blue-dark);
 }
 
-.admin-login-button:disabled {
+.auth-form-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.admin-login-hint {
+.auth-form-hint {
   margin: 0;
   font-size: 0.8rem;
   color: var(--color-text-soft);
+  text-align: center;
+}
+
+.auth-form-footer {
+  margin: 0;
+  font-size: 0.9rem;
   text-align: center;
 }
